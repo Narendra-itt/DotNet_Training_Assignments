@@ -43,8 +43,16 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Menus\CustomerMenu.cs" />
+    <Compile Include="Menus\StaffMenu.cs" />
+    <Compile Include="Models\Customer.cs" />
+    <Compile Include="Models\Staff.cs" />
+    <Compile Include="Models\Transaction.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Services\BankingService.cs" />
+    <Compile Include="Services\CustomerService.cs" />
+    <Compile Include="Services\StaffService.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
@@ -52,5 +60,6 @@
   <ItemGroup>
     <Content Include=".gitignore" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
