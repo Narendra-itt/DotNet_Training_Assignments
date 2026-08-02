@@ -1,8 +1,8 @@
 ﻿using Asset_Management_System.Authentication;
 using Asset_Management_System.Menu;
 
+namespace Asset_Management_System
 
-namespace practise
 {
     internal class Program
     {
@@ -10,12 +10,8 @@ namespace practise
         {
 
             bool loginSuccess = Login.Authenticate();
-
-
             if (loginSuccess)
-            {
                 MainMenu.Show();
-            }
 
         }
     }

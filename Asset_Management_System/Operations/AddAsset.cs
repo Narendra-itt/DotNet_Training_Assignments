@@ -1,20 +1,16 @@
 ﻿using Asset_Management_System;
 using System;
-using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Asset_Management_System.Operations
 {
     internal class AddAsset
     {
-
         public static void addasset()
         {
             int choice;
 
-         
             while (true)
             {
                 Console.WriteLine("Enter the Type of Asset");
@@ -31,6 +27,7 @@ namespace Asset_Management_System.Operations
 
                 Console.WriteLine("Invalid choice. Please enter 1, 2 or 3.\n");
             }
+
             string Category = "";
 
             switch (choice)
@@ -44,59 +41,54 @@ namespace Asset_Management_System.Operations
                 case 3:
                     Category = "Hardware";
                     break;
-                default:
-                    Console.WriteLine("Enter Valid Choice");
-                    break;
             }
+
             Console.WriteLine("Asset Type : {0}", Category);
-           
+
             string Name;
+
             while (true)
             {
                 Console.Write($"Enter {Category} Name: ");
                 Name = Console.ReadLine();
 
                 if (!string.IsNullOrWhiteSpace(Name))
+                {
                     break;
+                }
 
                 Console.WriteLine("Name cannot be empty.");
             }
 
-
-
-
             int Serial;
-
 
             while (true)
             {
-                Console.WriteLine("Enter the Serial of the {0}", Category);
-               
+                Console.WriteLine($"Enter the Serial of the {Category}");
+
                 if (!int.TryParse(Console.ReadLine(), out Serial))
                 {
                     Console.WriteLine("Serial number must be numeric.");
                     continue;
                 }
 
-
-                if (Serial > 0)
-                {
-                    break;
-                }
-
-                else if (AssetOperations.Assets.Any(a => a.Serial == Serial))
-                {
-                    Console.WriteLine("Serial Number already exists.");
-                    break;
-                }
-                else
+                if (Serial <= 0)
                 {
                     Console.WriteLine("Invalid Serial. Please enter a value greater than 0.");
+                    continue;
                 }
+
+                if (AssetOperations.Assets.Any(a => a.Serial == Serial))
+                {
+                    Console.WriteLine("Serial Number already exists.");
+                    continue;
+                }
+
+                break;
             }
 
-
             string Author;
+
             while (true)
             {
                 Console.Write($"Enter Author/Manufacturer of {Category}: ");
@@ -109,23 +101,35 @@ namespace Asset_Management_System.Operations
             }
 
             DateTime dop;
+
             while (true)
             {
                 if (Category == "Book")
                 {
-                    Console.WriteLine("Enter the Date of Publication of the {0}  (dd/MM/yyyy): ", Category);
-
+                    Console.WriteLine($"Enter the Date of Publication of the {Category} (dd/MM/yyyy):");
                 }
                 else
                 {
-                    Console.WriteLine("Enter the Date of Purchage of the {0}  (dd/MM/yyyy): ", Category);
+                    Console.WriteLine($"Enter the Date of Purchase of the {Category} (dd/MM/yyyy):");
                 }
-                dop = DateTime.Parse(Console.ReadLine());
+
+                if (!DateTime.TryParseExact(
+                    Console.ReadLine(),
+                    "dd/MM/yyyy",
+                    CultureInfo.InvariantCulture,
+                    DateTimeStyles.None,
+                    out dop))
+                {
+                    Console.WriteLine("Invalid date. Please enter the date in dd/MM/yyyy format.");
+                    continue;
+                }
+
                 if (dop > DateTime.Today)
                 {
                     Console.WriteLine("Date cannot be in the future.");
                     continue;
                 }
+
                 break;
             }
 
@@ -133,7 +137,8 @@ namespace Asset_Management_System.Operations
 
             while (true)
             {
-                Console.WriteLine("Enter the Price of the {0}", Category);
+                Console.WriteLine($"Enter the Price of the {Category}");
+
                 if (!decimal.TryParse(Console.ReadLine(), out price))
                 {
                     Console.WriteLine("Enter a valid price.");
@@ -149,12 +154,12 @@ namespace Asset_Management_System.Operations
                 break;
             }
 
-
             int Quantity;
 
             while (true)
             {
-                Console.WriteLine("Enter the Quantity of the {0}", Category);
+                Console.WriteLine($"Enter the Quantity of the {Category}");
+
                 if (!int.TryParse(Console.ReadLine(), out Quantity))
                 {
                     Console.WriteLine("Quantity must be numeric.");
@@ -166,12 +171,17 @@ namespace Asset_Management_System.Operations
                     Console.WriteLine("Quantity must be greater than 0.");
                     continue;
                 }
+
                 break;
             }
 
+            int newId = AssetOperations.Assets.Count == 0
+                ? 1
+                : AssetOperations.Assets.Max(a => a.Id) + 1;
+
             AssetOperations.Assets.Add(new Asset
             {
-                Id = AssetOperations.Assets.Count + 1,
+                Id = newId,
                 Category = Category,
                 Name = Name,
                 Serial = Serial,
@@ -180,10 +190,10 @@ namespace Asset_Management_System.Operations
                 Price = price,
                 Quantity = Quantity
             });
+
+            Console.WriteLine("\nAsset added successfully.\n");
+
             DisplayAsset.DisplayAllAsset(AssetOperations.Assets);
-
         }
-
-
     }
 }

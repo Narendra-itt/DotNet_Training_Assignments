@@ -22,7 +22,11 @@ namespace Asset_Management_System.Menu
                 Console.WriteLine("6. Exit");
 
 
-                int choice = int.Parse(Console.ReadLine());
+                if (!int.TryParse(Console.ReadLine(), out int choice))
+                {
+                    Console.WriteLine("Invalid Choice");
+                    continue;
+                }
 
 
                 switch (choice)
@@ -43,7 +47,7 @@ namespace Asset_Management_System.Menu
 
 
                     case 4:
-                        DeleteAsset.DeltebyId(AssetOperations.Assets);
+                        DeleteAsset.DeleteById(AssetOperations.Assets);
                         break;
 
 

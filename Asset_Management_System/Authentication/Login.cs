@@ -15,10 +15,11 @@ namespace Asset_Management_System.Authentication
             }
         };
 
-
         public static bool Authenticate()
         {
-            while (true)
+            int attempts = 3;
+
+            while (attempts > 0)
             {
                 Console.WriteLine("Welcome to Asset Management App");
                 Console.WriteLine("Enter Your Login Details");
@@ -26,22 +27,36 @@ namespace Asset_Management_System.Authentication
                 Console.Write("Enter Username: ");
                 string username = Console.ReadLine();
 
+                if (username == "0")
+                {
+                    return false;
+                }
+
                 Console.Write("Enter Password: ");
                 string password = Console.ReadLine();
 
+                if (password == "0")
+                {
+                    return false;
+                }
 
                 foreach (AssetManager manager in Managers)
                 {
                     if (manager.UserName == username &&
-                       manager.Password == password)
+                        manager.Password == password)
                     {
                         Console.WriteLine("Login Successful");
                         return true;
                     }
                 }
 
-                Console.WriteLine("Invalid Username or Password");
+                attempts--;
+
+                Console.WriteLine($"Invalid Username or Password. Attempts remaining: {attempts}");
             }
+
+            Console.WriteLine("Too many failed login attempts.");
+            return false;
         }
     }
 }

@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Asset_Management_System;
+
 
 namespace Asset_Management_System.Operations
 {
@@ -30,89 +30,160 @@ namespace Asset_Management_System.Operations
             Console.WriteLine("6. Quantity");
             Console.WriteLine("7. Price");
 
-            int choice = int.Parse(Console.ReadLine());
+            if (!int.TryParse(Console.ReadLine(), out int choice))
+            {
+                Console.WriteLine("Invalid choice.");
+                return;
+            }
+            bool updated = false;
 
             switch (choice)
             {
                 case 1:
-                    Console.WriteLine("Enter the Type of the asset you want to add ");
-                    Console.WriteLine("Enter Your choice ");
-                    Console.WriteLine("Enter 1 for Books ");
-                    Console.WriteLine("Enter 2 for Software License ");
-                    Console.WriteLine("Enter 3 for Hardware ");
-                    int c = int.Parse(Console.ReadLine());
-                    string Category = "";
+                    Console.WriteLine("Enter the Type of the asset");
+                    Console.WriteLine("1. Book");
+                    Console.WriteLine("2. Software License");
+                    Console.WriteLine("3. Hardware");
+
+                    if (!int.TryParse(Console.ReadLine(), out int c))
+                    {
+                        Console.WriteLine("Invalid choice.");
+                        break;
+                    }
 
                     switch (c)
                     {
                         case 1:
-                            Category = "Book";
+                            asset.Category = "Book";
+                            updated = true;
                             break;
+
                         case 2:
-                            Category = "Software License";
+                            asset.Category = "Software License";
+                            updated = true;
                             break;
+
                         case 3:
-                            Category = "Hardware";
+                            asset.Category = "Hardware";
+                            updated = true;
                             break;
+
                         default:
                             Console.WriteLine("Enter Valid Choice");
                             break;
                     }
-                    asset.Category = Category;
                     break;
 
                 case 2:
                     Console.Write("Enter new Name: ");
-                    asset.Name = Console.ReadLine();
+                    string name = Console.ReadLine();
+
+                    if (!string.IsNullOrWhiteSpace(name))
+                    {
+                        asset.Name = name;
+                        updated = true;
+                    }
+                    else
+                    {
+                        Console.WriteLine("Name cannot be empty.");
+                    }
                     break;
 
                 case 3:
                     Console.Write("Enter new Serial: ");
-                    int Serial = int.Parse(Console.ReadLine());
-                    if (Serial <= 0)
+
+                    if (!int.TryParse(Console.ReadLine(), out int serial))
                     {
-                        Console.WriteLine("Serial Number cannnot be negative or zero");
+                        Console.WriteLine("Serial number must be numeric.");
+                        break;
+                    }
+
+                    if (serial <= 0)
+                    {
+                        Console.WriteLine("Serial Number cannot be zero or negative.");
+                    }
+                    else if (Assets.Any(a => a.Serial == serial && a.Id != asset.Id))
+                    {
+                        Console.WriteLine("Serial Number already exists.");
                     }
                     else
                     {
-                        asset.Serial = Serial;
+                        asset.Serial = serial;
+                        updated = true;
                     }
                     break;
+
                 case 4:
                     Console.Write("Enter new Author: ");
-                    asset.Author = Console.ReadLine();
+                    string author = Console.ReadLine();
+
+                    if (!string.IsNullOrWhiteSpace(author))
+                    {
+                        asset.Author = author;
+                        updated = true;
+                    }
+                    else
+                    {
+                        Console.WriteLine("Author cannot be empty.");
+                    }
                     break;
 
                 case 5:
-                    Console.Write("Enter new DOP: ");
-                    asset.DOP = DateTime.Parse(Console.ReadLine());
+                    Console.Write("Enter new DOP (dd/MM/yyyy): ");
+
+                    if (!DateTime.TryParseExact(
+                        Console.ReadLine(),
+                        "dd/MM/yyyy",
+                        System.Globalization.CultureInfo.InvariantCulture,
+                        System.Globalization.DateTimeStyles.None,
+                        out DateTime dop))
+                    {
+                        Console.WriteLine("Invalid date format.");
+                    }
+                    else if (dop > DateTime.Today)
+                    {
+                        Console.WriteLine("Date cannot be in the future.");
+                    }
+                    else
+                    {
+                        asset.DOP = dop;
+                        updated = true;
+                    }
                     break;
 
                 case 6:
                     Console.Write("Enter new Quantity: ");
-                    int Quantity = int.Parse(Console.ReadLine());
-                    if (Quantity <= 0)
+
+                    if (!int.TryParse(Console.ReadLine(), out int quantity))
                     {
-                        Console.WriteLine("Quantity of the Asset Cannot be Zero or Negative");
+                        Console.WriteLine("Quantity must be numeric.");
+                    }
+                    else if (quantity <= 0)
+                    {
+                        Console.WriteLine("Quantity cannot be zero or negative.");
                     }
                     else
                     {
-
-                        asset.Quantity = Quantity;
+                        asset.Quantity = quantity;
+                        updated = true;
                     }
                     break;
 
                 case 7:
                     Console.Write("Enter new Price: ");
 
-                    decimal Price = decimal.Parse(Console.ReadLine());
-                    if (Price <= 0)
+                    if (!decimal.TryParse(Console.ReadLine(), out decimal price))
                     {
-                        Console.WriteLine("Price can not be Negative or Zero");
+                        Console.WriteLine("Price must be numeric.");
+                    }
+                    else if (price <= 0)
+                    {
+                        Console.WriteLine("Price cannot be zero or negative.");
                     }
                     else
                     {
-                        asset.Price = Price;
+                        asset.Price = price;
+                        updated = true;
                     }
                     break;
 
@@ -122,10 +193,16 @@ namespace Asset_Management_System.Operations
             }
 
 
+            if (updated)
+            {
+                Console.WriteLine("Asset updated successfully.");
+                DisplayAsset.DisplayAllAsset(Assets);
+            }
+            else
+            {
+                Console.WriteLine("No changes were made.");
+            }
 
-            Console.WriteLine("Asset updated successfully.");
-
-            DisplayAsset.DisplayAllAsset(Assets);
 
         }
 

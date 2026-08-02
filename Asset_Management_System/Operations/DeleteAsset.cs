@@ -6,7 +6,7 @@ namespace Asset_Management_System.Operations
 {
     internal class DeleteAsset
     {
-        public static void DeltebyId(List<Asset> assets)
+        public static void DeleteById(List<Asset> assets)
         {
             int id;
 
