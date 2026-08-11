@@ -96,7 +96,7 @@ namespace Data_Acess_Layer.Services
                 {
                     CategoryId = g.Key,
                     TotalQuantity = g.Sum(x => x.Quantity),
-                    TotalSales = g.Sum(x => x.Quantity * x.UnitPrice)
+                    TotalSales = g.Sum(x => x.Quantity * x.Price)
                 })
                 .OrderByDescending(x => x.TotalSales)
                 .ToList();
@@ -137,8 +137,8 @@ namespace Data_Acess_Layer.Services
                     OrderId = od.OrderId,
                     OrderDate = od.Order.OrderDate,
                     Quantity = od.Quantity,
-                    UnitPrice = od.UnitPrice,
-                    TotalPrice = od.Quantity * od.UnitPrice
+                    UnitPrice = od.Price,
+                    TotalPrice = od.Quantity * od.Price
                 })
                 .OrderByDescending(x => x.OrderDate)
                 .ToList();

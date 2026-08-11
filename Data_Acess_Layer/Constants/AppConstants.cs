@@ -37,12 +37,11 @@ namespace Data_Acess_Layer.Constants
             "15. Get All Products\n" +
             "16. Get Product By Id\n" +
             "17. Get Products By Category\n" +
-            "18. Get Most Popular Products\n" +
-            "19. Get Sales By Category\n" +
-            "20. Get Products Ordered Between Dates\n" +
-            "21. Add Product\n" +
-            "22. Update Product\n" +
-            "23. Delete Product";
+            "18. Get Sales By Category\n" +
+            "19. Get Products Ordered Between Dates\n" +
+            "20. Add Product\n" +
+            "21. Update Product\n" +
+            "22. Delete Product";
 
         public const string ExitMenu =
             "\n0. Exit";

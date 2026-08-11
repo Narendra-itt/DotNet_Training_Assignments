@@ -252,14 +252,10 @@ namespace Data_Acess_Layer.Menu
                         break;
 
                     case 18:
-                        Console.WriteLine(AppConstants.InvalidChoice);
-                        break;
-
-                    case 19:
                         productService.GetSalesByCategory();
                         break;
 
-                    case 20:
+                    case 19:
                         Console.Write(AppConstants.EnterStartDate);
                         if (DateTime.TryParse(Console.ReadLine(), out DateTime prodStart))
                         {
@@ -275,7 +271,7 @@ namespace Data_Acess_Layer.Menu
                         }
                         break;
 
-                    case 21:
+                    case 20:
                         {
                             var product = new Product();
 
@@ -302,7 +298,7 @@ namespace Data_Acess_Layer.Menu
                         }
                         break;
 
-                    case 22:
+                    case 21:
                         Console.Write(AppConstants.EnterProductId);
                         if (int.TryParse(Console.ReadLine(), out int updProdId))
                         {
@@ -335,7 +331,7 @@ namespace Data_Acess_Layer.Menu
                         }
                         break;
 
-                    case 23:
+                    case 22:
                         Console.Write(AppConstants.EnterProductId);
                         if (int.TryParse(Console.ReadLine(), out int delProdId))
                             productService.DeleteProduct(delProdId);
