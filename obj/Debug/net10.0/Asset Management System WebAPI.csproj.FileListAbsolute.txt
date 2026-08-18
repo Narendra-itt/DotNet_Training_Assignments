@@ -167,3 +167,4 @@ D:\.net_practise\practiseBasic\Week 6 Practise\WebApplication 3\Asset Management
 D:\.net_practise\practiseBasic\Week 6 Practise\WebApplication 3\Asset Management System WebAPI\Asset Management System WebAPI\obj\Debug\net10.0\Asset Management System WebAPI.genruntimeconfig.cache
 D:\.net_practise\practiseBasic\Week 6 Practise\WebApplication 3\Asset Management System WebAPI\Asset Management System WebAPI\obj\Debug\net10.0\ref\Asset Management System WebAPI.dll
 D:\.net_practise\practiseBasic\Week 6 Practise\WebApplication 3\Asset Management System WebAPI\Asset Management System WebAPI\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
+D:\.net_practise\practiseBasic\Week 6 Practise\WebApplication 3\Asset Management System WebAPI\Asset Management System WebAPI\obj\Debug\net10.0\Asset Management System WebAPI.sourcelink.json

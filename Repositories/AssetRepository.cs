@@ -2,6 +2,7 @@ using Asset_Management_System_WebAPI.Data;
 using Asset_Management_System_WebAPI.Models;
 using Asset_Management_System_WebAPI.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
+using Asset_Management_System_WebAPI.Enums;
 
 namespace Asset_Management_System_WebAPI.Repositories
 {
@@ -19,6 +20,15 @@ namespace Asset_Management_System_WebAPI.Repositories
             return await _context.Assets
                 .Include(a => a.AssetAssignments)
                 .ThenInclude(a => a.User)
+                .Include(a => a.AssetRequests)
+                .ToListAsync();
+        }
+        public async Task<List<Asset>> GetAvailableAssets()
+        {
+            return await _context.Assets
+                .Where(a => a.Status == AssetStatus.Available)
+                .Include(a => a.AssetAssignments)
+                    .ThenInclude(a => a.User)
                 .Include(a => a.AssetRequests)
                 .ToListAsync();
         }

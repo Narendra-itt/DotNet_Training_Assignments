@@ -37,9 +37,6 @@ builder.Services.AddScoped<IAssignmentService, AssignmentService>();
 var app = builder.Build();
 
 // Swagger
-
-
-
     app.UseSwagger();
     app.UseSwaggerUI();
 

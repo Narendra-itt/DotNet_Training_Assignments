@@ -5,8 +5,6 @@ namespace Asset_Management_System_WebAPI.Models;
 
 public class Book : Asset
 {
-   
-
     [Required]
     public string Author { get; set; } = string.Empty;
 

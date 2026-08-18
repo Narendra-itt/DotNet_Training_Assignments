@@ -5,6 +5,7 @@ namespace Asset_Management_System_WebAPI.Repositories.Interfaces
     public interface IAssetRepository
     {
         Task<List<Asset>> GetAllAsync();
+        Task<List<Asset>> GetAvailableAssets();
 
         Task<Asset?> GetByIdAsync(int id);
 

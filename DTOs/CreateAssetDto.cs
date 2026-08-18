@@ -13,8 +13,8 @@ namespace Asset_Management_System_WebAPI.DTOs
         public string? Author { get; set; }
 
         public DateTime? DateOfPublish { get; set; }
+        public string SerialNumber { get; set; } = string.Empty;
 
-      
         public string? Manufacturer { get; set; }
 
         public string? Model { get; set; }

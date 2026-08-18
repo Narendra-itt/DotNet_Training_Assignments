@@ -26,6 +26,20 @@ namespace Asset_Management_System_WebAPI.Controllers
             return Ok(assets);
         }
 
+
+        [HttpGet("available")]
+        public async Task<IActionResult> GetAvailableAssets()
+        {
+            var assets = await _assetService.GetAvailableAssets();
+
+            if(assets == null)
+            {
+                return NotFound(MessageConstants.NoAvailableAsset);
+            }
+
+            return Ok(assets);
+        }
+
         // GET: api/assets/1
         [HttpGet("{id}")]
         public async Task<IActionResult> GetById(int id)

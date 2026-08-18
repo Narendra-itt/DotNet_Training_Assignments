@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Asset Management System WebAPI")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3bb4058255b94345c2ad6d97f88278ed94891e1b")]
 [assembly: System.Reflection.AssemblyProductAttribute("Asset Management System WebAPI")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Asset Management System WebAPI")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

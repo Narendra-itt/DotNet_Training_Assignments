@@ -16,6 +16,7 @@ public static class MessageConstants
     public const string AssetNotFound = "Asset not found.";
     public const string AssetAssigned = "Asset is assigned and cannot be deleted.";
     public const string AssetDeleteFailed = "Failed to delete asset.";
+    public const string NoAvailableAsset = "All available Assets Found";
 
 
     // Asset Assignment messages

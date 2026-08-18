@@ -20,11 +20,17 @@ public class AssetService : IAssetService
     {
         return await _unitOfWork.Assets.GetAllAsync();
     }
+    public async Task<List<Asset>> GetAvailableAssets()
+    {
+        return await _unitOfWork.Assets.GetAvailableAssets();
+    }
 
     public async Task<Asset?> GetAssetByIdAsync(int id)
     {
         return await _unitOfWork.Assets.GetByIdAsync(id);
     }
+
+
 
     public async Task<List<Asset>> SearchAssetAsync(string search)
     {
@@ -33,13 +39,70 @@ public class AssetService : IAssetService
 
     public async Task<Asset> CreateAssetAsync(CreateAssetDto dto)
     {
-        var asset = new Asset
+        Asset asset;
+
+        switch (dto.AssetType)
         {
-            Name = dto.Name,
-            
-            AssetType = dto.AssetType,
-            Status = Enums.AssetStatus.Available
-        };
+            case AssetType.Book:
+                if (string.IsNullOrWhiteSpace(dto.Author))
+                    throw new ArgumentException("Author is required for a book.");
+
+                if (!dto.DateOfPublish.HasValue)
+                    throw new ArgumentException("DateOfPublish is required for a book.");
+
+                asset = new Book
+                {
+                    Name = dto.Name,
+                    SerialNumber = dto.SerialNumber,
+                    AssetType = dto.AssetType,
+                    Status = AssetStatus.Available,
+
+                    Author = dto.Author,
+                    DateOfPublish = dto.DateOfPublish.Value
+                };
+                break;
+
+            case AssetType.Hardware:
+
+                if (string.IsNullOrWhiteSpace(dto.Manufacturer))
+                    throw new ArgumentException("Manufacturer is required for hardware.");
+
+                if (string.IsNullOrWhiteSpace(dto.Model))
+                    throw new ArgumentException("Model is required for hardware.");
+
+                if (!dto.PurchaseDate.HasValue)
+                    throw new ArgumentException("PurchaseDate is required for hardware.");
+
+                asset = new Hardware
+                {
+                    Name = dto.Name,
+                    SerialNumber = dto.SerialNumber,
+                    AssetType = dto.AssetType,
+                    Status = AssetStatus.Available,
+
+                    Manufacturer = dto.Manufacturer,
+                    Model = dto.Model,
+                    PurchaseDate = dto.PurchaseDate.Value
+                };
+
+                break;
+
+            case AssetType.SoftwareLicense:
+                asset = new SoftwareLicense
+                {
+                    Name = dto.Name,
+                    SerialNumber = dto.SerialNumber,
+                    AssetType = dto.AssetType,
+                    Status = AssetStatus.Available,
+
+                    LicenseKey = dto.LicenseKey,
+                    ExpiryDate = dto.ExpiryDate
+                };
+                break;
+
+            default:
+                throw new ArgumentException("Invalid asset type.");
+        }
 
         await _unitOfWork.Assets.AddAsync(asset);
         await _unitOfWork.SaveChangesAsync();
