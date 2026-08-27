@@ -5,8 +5,8 @@ namespace Asset_Management_System_WebAPI.Interfaces
 {
     public interface IAssetService
     {
-        Task<List<Asset>> GetAllAssetsAsync();
-        Task<List<Asset>> GetAvailableAssets();
+         Task<List<AssetResponseDto>> GetAllAssetsAsync();
+        Task<List<AssetResponseDto>> GetAvailableAssets();
 
         Task<Asset?> GetAssetByIdAsync(int id);
 

@@ -8,6 +8,7 @@ namespace Asset_Management_System_WebAPI.Repositories.Interfaces
 
         Task<List<User>> GetAllAsync();
 
+        Task<User?> GetByEmailAsync(string email);
         Task AddAsync(User user);
     }
 }

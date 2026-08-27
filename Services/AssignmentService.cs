@@ -1,3 +1,4 @@
+using Asset_Management_System_WebAPI.Constants;
 using Asset_Management_System_WebAPI.DTOs;
 using Asset_Management_System_WebAPI.Interfaces;
 using Asset_Management_System_WebAPI.Models;
@@ -17,25 +18,45 @@ public class AssignmentService : IAssignmentService
 
     public async Task<bool> AssignAssetAsync(AssignAssetDto dto)
     {
-        var asset = await _unitOfWork.Assets.GetByIdAsync(dto.AssetId);
-        var user = await _unitOfWork.Users.GetByIdAsync(dto.UserId);
+        var asset = await _unitOfWork.Assets
+            .GetByIdAsync(dto.AssetId);
 
-        if (asset == null || user == null)
-            return false;
+        var user = await _unitOfWork.Users
+            .GetByIdAsync(dto.UserId);
 
-       
-        asset.Status = AssetStatus.Assigned;
+        if (asset == null)
+        {
+            throw new KeyNotFoundException(
+                string.Format(
+                    MessageConstants.AssetNotFoundWithId,
+                    dto.AssetId));
+        }
 
-        _unitOfWork.Assets.Update(asset);
+        if (user == null)
+        {
+            throw new KeyNotFoundException(
+                string.Format(
+                    MessageConstants.UserNotFoundWithId,
+                    dto.UserId));
+        }
 
-      
+        if (asset.Status == AssetStatus.Assigned)
+        {
+            throw new InvalidOperationException(
+                string.Format(
+                    MessageConstants.AssetAlreadyAssignedWithId,
+                    dto.AssetId));
+        }
+
         var assignment = new AssetAssignment
         {
             AssetId = dto.AssetId,
             UserId = dto.UserId,
             AssignedAt = DateTime.UtcNow
         };
-asset.AssetAssignments.Add(assignment);
+
+        asset.Status = AssetStatus.Assigned;
+        asset.AssetAssignment = assignment;
 
         _unitOfWork.Assets.Update(asset);
 
@@ -44,21 +65,28 @@ asset.AssetAssignments.Add(assignment);
         return true;
     }
 
-
     public async Task<bool> UnassignAssetAsync(int assetId)
     {
-        var asset = await _unitOfWork.Assets.GetByIdAsync(assetId);
+        var asset = await _unitOfWork.Assets
+            .GetByIdAsync(assetId);
 
         if (asset == null)
-            return false;
-
-        var assignment = asset.AssetAssignments.FirstOrDefault();
-
-        if (assignment != null)
         {
-            asset.AssetAssignments.Remove(assignment);
+            throw new KeyNotFoundException(
+                string.Format(
+                    MessageConstants.AssetNotFoundWithId,
+                    assetId));
         }
 
+        if (asset.AssetAssignment == null)
+        {
+            throw new InvalidOperationException(
+                string.Format(
+                    MessageConstants.AssetNotCurrentlyAssignedWithId,
+                    assetId));
+        }
+
+        asset.AssetAssignment = null;
         asset.Status = AssetStatus.Available;
 
         _unitOfWork.Assets.Update(asset);

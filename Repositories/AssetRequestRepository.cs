@@ -14,6 +14,15 @@ namespace Asset_Management_System_WebAPI.Repositories
             _context = context;
         }
 
+
+        public async Task<List<AssetRequest>> GetAllAsync()
+        {
+            return await _context.AssetRequests
+                .Include(r => r.Asset)
+                .Include(r => r.User)
+                .ToListAsync();
+        }
+
         public async Task<AssetRequest?> GetByIdAsync(int id)
         {
             return await _context.AssetRequests

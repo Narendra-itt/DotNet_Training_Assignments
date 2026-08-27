@@ -24,8 +24,8 @@ public class Asset
     public ICollection<AssetRequest> AssetRequests { get; set; }
         = new List<AssetRequest>();
 
-    public ICollection<AssetAssignment> AssetAssignments { get; set; }
-      = new List<AssetAssignment>();
+    public AssetAssignment? AssetAssignment { get; set; }
+
 
 
 }

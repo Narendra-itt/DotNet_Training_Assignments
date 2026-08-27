@@ -3,6 +3,7 @@ using Asset_Management_System_WebAPI.Models;
 using Asset_Management_System_WebAPI.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using Asset_Management_System_WebAPI.Enums;
+using Asset_Management_System_WebAPI.DTOs;
 
 namespace Asset_Management_System_WebAPI.Repositories
 {
@@ -15,21 +16,42 @@ namespace Asset_Management_System_WebAPI.Repositories
             _context = context;
         }
 
-        public async Task<List<Asset>> GetAllAsync()
+        public async Task<List<AssetResponseDto>> GetAllAsync()
+
         {
             return await _context.Assets
-                .Include(a => a.AssetAssignments)
-                .ThenInclude(a => a.User)
-                .Include(a => a.AssetRequests)
+                .Select(a => new AssetResponseDto
+                {
+                    Id = a.Id,
+                    Name = a.Name,
+                    SerialNumber = a.SerialNumber,
+                    AssetType = a.AssetType,
+                    Status = a.Status,
+
+                    AssignedUserId = a.AssetAssignment != null
+    ? a.AssetAssignment.UserId
+    : null
+
+                })
                 .ToListAsync();
         }
-        public async Task<List<Asset>> GetAvailableAssets()
+        public async Task<List<AssetResponseDto>> GetAvailableAssets()
         {
             return await _context.Assets
                 .Where(a => a.Status == AssetStatus.Available)
-                .Include(a => a.AssetAssignments)
-                    .ThenInclude(a => a.User)
-                .Include(a => a.AssetRequests)
+                .Select(a => new AssetResponseDto
+                {
+                    Id = a.Id,
+                    Name = a.Name,
+                    SerialNumber = a.SerialNumber,
+                    AssetType = a.AssetType,
+                    Status = a.Status,
+
+                    AssignedUserId = a.AssetAssignment != null
+    ? a.AssetAssignment.UserId
+    : null
+
+                })
                 .ToListAsync();
         }
 
@@ -37,7 +59,7 @@ namespace Asset_Management_System_WebAPI.Repositories
         public async Task<Asset?> GetByIdAsync(int id)
         {
             return await _context.Assets
-                .Include(a => a.AssetAssignments)
+                .Include(a => a.AssetAssignment)
                     .ThenInclude(aa => aa.User)
                 .FirstOrDefaultAsync(a => a.Id == id);
         }
@@ -45,7 +67,7 @@ namespace Asset_Management_System_WebAPI.Repositories
         public async Task<List<Asset>> SearchAsync(string search)
         {
             return await _context.Assets
-                .Include(a => a.AssetAssignments)
+                .Include(a => a.AssetAssignment)
                     .ThenInclude(aa => aa.User)
                 .Where(a =>
                     a.Name.Contains(search) ||

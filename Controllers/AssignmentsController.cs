@@ -1,10 +1,12 @@
 using Asset_Management_System_WebAPI.Constants;
 using Asset_Management_System_WebAPI.DTOs;
+using Microsoft.AspNetCore.Authorization;
 using Asset_Management_System_WebAPI.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Asset_Management_System_WebAPI.Controllers
 {
+    [Authorize(Roles = "Admin")]
     [ApiController]
     [Route("api/[controller]")]
     public class AssignmentsController : ControllerBase

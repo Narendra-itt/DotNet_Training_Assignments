@@ -2,9 +2,11 @@ using Asset_Management_System_WebAPI.Constants;
 using Asset_Management_System_WebAPI.DTOs;
 using Asset_Management_System_WebAPI.Interfaces;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Asset_Management_System_WebAPI.Controllers
 {
+    
     [ApiController]
     [Route("api/[controller]")]
     public class RequestsController : ControllerBase
@@ -17,6 +19,7 @@ namespace Asset_Management_System_WebAPI.Controllers
         }
 
         // POST: api/requests
+        [Authorize(Roles = "Employee")]
         [HttpPost]
         public async Task<IActionResult> RequestAsset(
             RequestAssetDto dto)
@@ -29,6 +32,61 @@ namespace Asset_Management_System_WebAPI.Controllers
                     MessageConstants.AssetNotFound);
 
             return Ok(request);
+        }
+
+        [Authorize(Roles = "Admin")]
+        [HttpGet]
+        public async Task<IActionResult> GetAllRequests()
+        {
+            var requests =
+                await _requestService.GetAllRequestsAsync();
+
+            return Ok(requests);
+        }
+
+
+        [Authorize(Roles = "Admin")]
+        [HttpPut("{id}/approve")]
+        public async Task<IActionResult> ApproveRequest(int id)
+        {
+            var request =
+                await _requestService.ApproveRequestAsync(id);
+
+            if (request == null)
+            {
+                return NotFound(new
+                {
+                    Message = MessageConstants.AssetNotFound
+                });
+            }
+
+            return Ok(new
+            {
+                Message = MessageConstants.AssetRequestApprovedSuccessfully,
+                Request = request
+            });
+        }
+
+        [Authorize(Roles = "Admin")]
+        [HttpPut("{id}/reject")]
+        public async Task<IActionResult> RejectRequest(int id)
+        {
+            var request =
+                await _requestService.RejectRequestAsync(id);
+
+            if (request == null)
+            {
+                return NotFound(new
+                {
+                    Message = MessageConstants.AssetNotFound
+                });
+            }
+
+            return Ok(new
+            {
+                Message = MessageConstants.AssetRequestRejectedSuccessfully,
+                Request = request
+            });
         }
     }
 }

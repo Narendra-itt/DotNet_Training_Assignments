@@ -1,11 +1,13 @@
 using Asset_Management_System_WebAPI.Models;
+using Asset_Management_System_WebAPI.DTOs;
 
 namespace Asset_Management_System_WebAPI.Repositories.Interfaces
 {
     public interface IAssetRepository
     {
-        Task<List<Asset>> GetAllAsync();
-        Task<List<Asset>> GetAvailableAssets();
+        Task<List<AssetResponseDto>> GetAllAsync();
+
+        Task<List<AssetResponseDto>> GetAvailableAssets();
 
         Task<Asset?> GetByIdAsync(int id);
 

@@ -3,6 +3,7 @@ using Asset_Management_System_WebAPI.Models;
 using Asset_Management_System_WebAPI.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using Asset_Management_System_WebAPI.Constants;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Asset_Management_System_WebAPI.Controllers
 {
@@ -18,6 +19,7 @@ namespace Asset_Management_System_WebAPI.Controllers
         }
 
         // GET: api/assets
+        [Authorize(Roles ="Admin")]
         [HttpGet]
         public async Task<IActionResult> GetAll()
         {
@@ -26,7 +28,7 @@ namespace Asset_Management_System_WebAPI.Controllers
             return Ok(assets);
         }
 
-
+        [Authorize(Roles = "Admin,Employee")]
         [HttpGet("available")]
         public async Task<IActionResult> GetAvailableAssets()
         {
@@ -41,6 +43,7 @@ namespace Asset_Management_System_WebAPI.Controllers
         }
 
         // GET: api/assets/1
+        [Authorize(Roles = "Admin")]
         [HttpGet("{id}")]
         public async Task<IActionResult> GetById(int id)
         {
@@ -52,7 +55,7 @@ namespace Asset_Management_System_WebAPI.Controllers
             return Ok(asset);
         }
 
-        
+        [Authorize(Roles = "Admin,Employee")]
         [HttpGet("search")]
         public async Task<IActionResult> Search(string search)
         {
@@ -63,6 +66,7 @@ namespace Asset_Management_System_WebAPI.Controllers
         }
 
         // POST: api/assets
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         public async Task<IActionResult> Create(
             CreateAssetDto dto)
@@ -77,6 +81,7 @@ namespace Asset_Management_System_WebAPI.Controllers
         }
 
         // PUT: api/assets/1
+        [Authorize(Roles = "Admin")]
         [HttpPut("{id}")]
         public async Task<IActionResult> Update(
             int id,
@@ -96,6 +101,7 @@ namespace Asset_Management_System_WebAPI.Controllers
         }
 
         // DELETE: api/assets/1
+        [Authorize(Roles = "Admin")]
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(int id)
         {

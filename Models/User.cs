@@ -16,6 +16,11 @@ public class User
     [EmailAddress]
     public string Email { get; set; } = string.Empty;
 
+    [Required]
+    public string PasswordHash { get; set; }
+
+    public UserRole Role { get; set; }
+
     [JsonIgnore]
     public ICollection<AssetRequest> AssetRequests { get; set; }
         = new List<AssetRequest>();

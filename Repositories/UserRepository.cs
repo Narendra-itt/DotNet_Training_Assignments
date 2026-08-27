@@ -29,5 +29,11 @@ namespace Asset_Management_System_WebAPI.Repositories
         {
             await _context.Users.AddAsync(user);
         }
+
+        public async Task<User?> GetByEmailAsync(string email)
+        {
+            return await _context.Users
+                .FirstOrDefaultAsync(u => u.Email == email);
+        }
     }
 }

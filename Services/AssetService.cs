@@ -16,11 +16,11 @@ public class AssetService : IAssetService
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<List<Asset>> GetAllAssetsAsync()
+    public async Task<List<AssetResponseDto>> GetAllAssetsAsync()
     {
         return await _unitOfWork.Assets.GetAllAsync();
     }
-    public async Task<List<Asset>> GetAvailableAssets()
+    public async Task<List<AssetResponseDto>> GetAvailableAssets()
     {
         return await _unitOfWork.Assets.GetAvailableAssets();
     }
@@ -45,10 +45,10 @@ public class AssetService : IAssetService
         {
             case AssetType.Book:
                 if (string.IsNullOrWhiteSpace(dto.Author))
-                    throw new ArgumentException("Author is required for a book.");
+                    throw new ArgumentException(MessageConstants.AuthorRequiredForBook);
 
                 if (!dto.DateOfPublish.HasValue)
-                    throw new ArgumentException("DateOfPublish is required for a book.");
+                    throw new ArgumentException(MessageConstants.DateOfPublishRequiredForBook);
 
                 asset = new Book
                 {
@@ -65,13 +65,13 @@ public class AssetService : IAssetService
             case AssetType.Hardware:
 
                 if (string.IsNullOrWhiteSpace(dto.Manufacturer))
-                    throw new ArgumentException("Manufacturer is required for hardware.");
+                    throw new ArgumentException(MessageConstants.ManufacturerRequiredForHardware);
 
                 if (string.IsNullOrWhiteSpace(dto.Model))
-                    throw new ArgumentException("Model is required for hardware.");
+                    throw new ArgumentException(MessageConstants.ModelRequiredForHardware);
 
                 if (!dto.PurchaseDate.HasValue)
-                    throw new ArgumentException("PurchaseDate is required for hardware.");
+                    throw new ArgumentException(MessageConstants.PurchaseDateRequiredForHardware);
 
                 asset = new Hardware
                 {
@@ -101,7 +101,7 @@ public class AssetService : IAssetService
                 break;
 
             default:
-                throw new ArgumentException("Invalid asset type.");
+                throw new ArgumentException(MessageConstants.InvalidAssetType);
         }
 
         await _unitOfWork.Assets.AddAsync(asset);
