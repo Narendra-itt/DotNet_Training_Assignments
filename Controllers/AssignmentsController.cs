@@ -19,6 +19,7 @@ namespace Asset_Management_System_WebAPI.Controllers
             _assignmentService = assignmentService;
         }
 
+        // Assigns an asset to an employee using the provided assignment details.
         // POST: api/assignments/assign
         [HttpPost("assign")]
         public async Task<IActionResult> Assign(
@@ -34,6 +35,7 @@ namespace Asset_Management_System_WebAPI.Controllers
             return Ok(MessageConstants.AssetAssignedSuccessfully);
         }
 
+        // Unassigns an asset from the employee using the asset ID.
         // POST: api/assignments/unassign/1
         [HttpPost("unassign/{assetId}")]
         public async Task<IActionResult> Unassign(int assetId)

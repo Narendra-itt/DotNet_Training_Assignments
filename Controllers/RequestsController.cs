@@ -6,7 +6,6 @@ using Microsoft.AspNetCore.Authorization;
 
 namespace Asset_Management_System_WebAPI.Controllers
 {
-    
     [ApiController]
     [Route("api/[controller]")]
     public class RequestsController : ControllerBase
@@ -18,6 +17,7 @@ namespace Asset_Management_System_WebAPI.Controllers
             _requestService = requestService;
         }
 
+        // Allows an employee to submit a request for an asset.
         // POST: api/requests
         [Authorize(Roles = "Employee")]
         [HttpPost]
@@ -34,6 +34,7 @@ namespace Asset_Management_System_WebAPI.Controllers
             return Ok(request);
         }
 
+        // Retrieves all asset requests for the administrator to review.
         [Authorize(Roles = "Admin")]
         [HttpGet]
         public async Task<IActionResult> GetAllRequests()
@@ -44,7 +45,7 @@ namespace Asset_Management_System_WebAPI.Controllers
             return Ok(requests);
         }
 
-
+        // Approves an asset request using the request ID.
         [Authorize(Roles = "Admin")]
         [HttpPut("{id}/approve")]
         public async Task<IActionResult> ApproveRequest(int id)
@@ -67,6 +68,7 @@ namespace Asset_Management_System_WebAPI.Controllers
             });
         }
 
+        // Rejects an asset request using the request ID.
         [Authorize(Roles = "Admin")]
         [HttpPut("{id}/reject")]
         public async Task<IActionResult> RejectRequest(int id)

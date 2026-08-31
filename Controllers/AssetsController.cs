@@ -18,8 +18,8 @@ namespace Asset_Management_System_WebAPI.Controllers
             _assetService = assetService;
         }
 
-        // GET: api/assets
-        [Authorize(Roles ="Admin")]
+        // Retrieves all assets from the system. 
+        [Authorize(Roles = "Admin")]
         [HttpGet]
         public async Task<IActionResult> GetAll()
         {
@@ -28,13 +28,14 @@ namespace Asset_Management_System_WebAPI.Controllers
             return Ok(assets);
         }
 
+        // Retrieves all assets that are currently available for assignment.
         [Authorize(Roles = "Admin,Employee")]
         [HttpGet("available")]
         public async Task<IActionResult> GetAvailableAssets()
         {
             var assets = await _assetService.GetAvailableAssets();
 
-            if(assets == null)
+            if (assets == null)
             {
                 return NotFound(MessageConstants.NoAvailableAsset);
             }
@@ -42,7 +43,7 @@ namespace Asset_Management_System_WebAPI.Controllers
             return Ok(assets);
         }
 
-        // GET: api/assets/1
+        // Retrieves a specific asset using its ID.
         [Authorize(Roles = "Admin")]
         [HttpGet("{id}")]
         public async Task<IActionResult> GetById(int id)
@@ -55,6 +56,7 @@ namespace Asset_Management_System_WebAPI.Controllers
             return Ok(asset);
         }
 
+        // Searches for assets based on the provided search text.
         [Authorize(Roles = "Admin,Employee")]
         [HttpGet("search")]
         public async Task<IActionResult> Search(string search)
@@ -65,11 +67,10 @@ namespace Asset_Management_System_WebAPI.Controllers
             return Ok(assets);
         }
 
-        // POST: api/assets
+        // Creates a new asset using the provided asset details.
         [Authorize(Roles = "Admin")]
         [HttpPost]
-        public async Task<IActionResult> Create(
-            CreateAssetDto dto)
+        public async Task<IActionResult> Create(CreateAssetDto dto)
         {
             var asset =
                 await _assetService.CreateAssetAsync(dto);
@@ -80,12 +81,10 @@ namespace Asset_Management_System_WebAPI.Controllers
                 asset);
         }
 
-        // PUT: api/assets/1
+        // Updates an existing asset using its ID and the provided details.
         [Authorize(Roles = "Admin")]
         [HttpPut("{id}")]
-        public async Task<IActionResult> Update(
-            int id,
-            UpdateAssetDto dto)
+        public async Task<IActionResult> Update(int id, UpdateAssetDto dto)
         {
             var asset =
                 await _assetService.UpdateAssetAsync(id, dto);
@@ -100,7 +99,7 @@ namespace Asset_Management_System_WebAPI.Controllers
             });
         }
 
-        // DELETE: api/assets/1
+        // Deletes an asset from the system using its ID.
         [Authorize(Roles = "Admin")]
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(int id)
@@ -117,6 +116,5 @@ namespace Asset_Management_System_WebAPI.Controllers
 
             return Ok(result.Message);
         }
-
     }
 }

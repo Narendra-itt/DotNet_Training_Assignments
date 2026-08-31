@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Asset_Management_System_WebAPI.Data;
 
-public class AssetDbContext : DbContext
+public class AssetDbContext : DbContext, IAssetDbContext
 {
     public AssetDbContext(DbContextOptions<AssetDbContext> options)
         : base(options)
@@ -21,6 +21,6 @@ public class AssetDbContext : DbContext
     public DbSet<User> Users { get; set; }
 
     public DbSet<AssetRequest> AssetRequests { get; set; }
-    public DbSet<AssetAssignment> AssetAssignments { get; set; }
 
+    public DbSet<AssetAssignment> AssetAssignments { get; set; }
 }
